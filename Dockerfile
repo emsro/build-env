@@ -7,10 +7,15 @@ RUN apk add --no-cache python3 git bash
 RUN apk add --no-cache make cmake ccache ninja
 
 # Install compilers
-RUN apk add --no-cache gcc g++ gcc-arm-none-eabi g++-arm-none-eabi clang clang-extra-tools
+RUN apk add --no-cache gcc g++ gcc-arm-none-eabi g++-arm-none-eabi clang clang-extra-tools \
+        compiler-rt lld llvm
 
 # Install protobuf
 RUN apk add --no-cache protobuf protobuf-dev py3-protobuf py3-grpcio py3-setuptools
 
 # Install other dependencies
-RUN apk add --no-cache gtest-dev boost-dev nlohmann-json openssl-dev
+RUN apk add --no-cache gtest-dev boost-dev nlohmann-json openssl-dev openssl-libs-static
+
+# Install CI tools: checks, coverage, the web and browser tests, and Docker for building images
+RUN apk add --no-cache pre-commit gcovr nodejs npm chromium \
+        docker-cli docker-cli-buildx docker-cli-compose
