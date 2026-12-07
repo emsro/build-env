@@ -19,3 +19,7 @@ RUN apk add --no-cache gtest-dev boost-dev nlohmann-json openssl-dev openssl-lib
 # Install CI tools: checks, coverage, the web and browser tests, and Docker for building images
 RUN apk add --no-cache pre-commit gcovr nodejs npm chromium \
         docker-cli docker-cli-buildx docker-cli-compose
+
+# Install ctcache, which caches clang-tidy's results: run /opt/ctcache/clang-tidy in its place
+RUN git clone --quiet --depth 1 --branch 1.2.0 https://github.com/matus-chochlik/ctcache /opt/ctcache \
+        && rm -rf /opt/ctcache/.git
